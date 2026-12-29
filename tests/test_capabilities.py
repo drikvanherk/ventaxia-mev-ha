@@ -250,6 +250,20 @@ def test_installer_write_matrix_requires_an_exact_validated_identity() -> None:
     ]
 
 
+def test_firmware_2_03_12_exposes_only_the_limited_fork_fields() -> None:
+    """The fork addition is limited to airflow, thresholds and humidity response."""
+
+    # Act - resolve the added firmware identity.
+    writable = installer_writable_fields(10, "2.03.12", "01.00")
+
+    # Assert - inputs, timers, temperature and near-miss identities stay read-only.
+    assert writable == (
+        AIRFLOW_FIELDS | SENSOR_THRESHOLD_FIELDS | HUMIDITY_RESPONSE_FIELDS
+    )
+    assert installer_writable_fields(10, "2.03.12", "01.01") == frozenset()
+    assert installer_writable_fields(2, "2.03.12", "01.00") == frozenset()
+
+
 def test_proven_digital_inputs_leave_no_validation_candidates() -> None:
     """RC13 proof promotes digital inputs out of the prerelease candidate matrix."""
 

@@ -522,6 +522,18 @@ VALIDATED_INSTALLER_WRITE_PROFILES: Final = (
             "and restored successfully on the installed unit with RC13"
         ),
     ),
+    InstallerWriteProfile(
+        model_number=10,
+        firmware="2.03.12",
+        hardware="01.00",
+        fields=(AIRFLOW_FIELDS | SENSOR_THRESHOLD_FIELDS | HUMIDITY_RESPONSE_FIELDS),
+        evidence=(
+            "fork addition, writes not yet physically validated: packet-137 on an "
+            "installed 2.03.12 unit decodes to plausible values close to the "
+            "documented defaults using the 2.03.08 layout; every write still "
+            "requires exact packet-137 readback"
+        ),
+    ),
 )
 
 VALIDATION_CANDIDATE_WRITE_PROFILES: Final = ()

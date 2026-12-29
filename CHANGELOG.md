@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.6.3.1] - 2026-12-29
+
+Fork release based on v0.6.3.
+
+### Added
+
+- Allow guarded writes on model 10 / firmware 2.03.12 / hardware 01.00 for
+  airflow levels, CO₂ and humidity thresholds, and Rapid/Ambient humidity
+  response only. These writes are not yet physically validated on 2.03.12.
+
+### Safety
+
+- All other installer fields stay read-only on 2.03.12.
+- Stale-baseline rejection, one-field writes and exact packet-137 readback are
+  unchanged.
+
 ## [0.6.3] - 2026-09-28
 
 ### Changed

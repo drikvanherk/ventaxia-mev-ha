@@ -87,7 +87,7 @@
       },
       "sensor_thresholds": {
         "title": "Configure CO₂ and humidity thresholds",
-        "description": "Current thresholds: **{current_thresholds}**\n\nThese values control when humidity and internal CO₂ demand can request higher ventilation. They are installer settings, not the current sensor readings. CO₂ Boost must remain below CO₂ Purge.\n\nWrites are enabled only for the physically validated model 10 / firmware 2.03.08 / hardware 01.00 identity. Record the current values before making an installer change.",
+        "description": "Current thresholds: **{current_thresholds}**\n\nThese values control when humidity and internal CO₂ demand can request higher ventilation. They are installer settings, not the current sensor readings. CO₂ Boost must remain below CO₂ Purge.\n\nWrites are enabled only for model 10 / hardware 01.00 on firmware 2.03.08 (physically validated) and firmware 2.03.12 (not yet physically validated). Record the current values before making an installer change.",
         "data": {
           "humidity_threshold": "Humidity threshold",
           "co2_boost_threshold": "CO₂ boost threshold",
@@ -107,7 +107,7 @@
       },
       "humidity_response": {
         "title": "Configure humidity response",
-        "description": "Current settings: **{current_response}**\n\nRapid and Ambient response are installer flags that affect humidity-demand behaviour; they are not the current humidity reading. Writes are enabled only for the physically validated model 10 / firmware 2.03.08 / hardware 01.00 identity.",
+        "description": "Current settings: **{current_response}**\n\nRapid and Ambient response are installer flags that affect humidity-demand behaviour; they are not the current humidity reading. Writes are enabled only for model 10 / hardware 01.00 on firmware 2.03.08 (physically validated) and firmware 2.03.12 (not yet physically validated).",
         "data": {
           "rapid_response": "Rapid humidity response",
           "ambient_response": "Ambient humidity response"
